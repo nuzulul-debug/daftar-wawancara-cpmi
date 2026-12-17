@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pendaftaran Wawancara CPMI</title>
+  <meta name="theme-color" content="#012456">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    html, body { margin:0; padding:0; height:100%; background:#FFFFFF; overflow:hidden; }
+    #app { position:fixed; inset:0; width:100%; height:100%; border:0; }
+    #loader { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center;
+      justify-content:center; background:#FFFFFF; font-family:sans-serif; color:#012456; z-index:2;
+      transition:opacity .4s; }
+    #loader img { width:min(280px,75vw); height:auto; }
+    #loader.hide { opacity:0; pointer-events:none; }
+    #offline { display:none; position:fixed; bottom:12px; left:12px; right:12px; padding:10px;
+      background:#0B5BE0; color:#fff; font-family:sans-serif; text-align:center; border-radius:10px; z-index:3; }
+  </style>
+</head>
+<body>
+  <div id="loader"><img src="icons/logo.png" alt="Pendaftaran Wawancara CPMI"><p>Memuat...</p></div>
+  <div id="offline">Tidak ada koneksi internet</div>
+
+  <!-- GANTI URL di bawah jika deployment Apps Script berubah -->
+  <iframe id="app"
+    src="https://script.google.com/macros/s/AKfycbymE4mdYj_Yo8LpNjaZ8I7503tqLNz5xjM2V-dQDM3KbYamJgxhWCJCDG4R_zne9fbC/exec"
+    allow="clipboard-write; fullscreen; camera; microphone; geolocation"
+    allowfullscreen></iframe>
+
+  <script>
+    const f = document.getElementById('app'), l = document.getElementById('loader'), o = document.getElementById('offline');
+    f.addEventListener('load', () => l.classList.add('hide'));
+    setTimeout(() => l.classList.add('hide'), 8000);
+    const net = () => { o.style.display = navigator.onLine ? 'none' : 'block'; };
+    addEventListener('online', net); addEventListener('offline', net); net();
+    if ('serviceWorker' in navigator) {
+      addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
